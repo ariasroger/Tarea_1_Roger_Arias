@@ -1,0 +1,48 @@
+﻿@model List<Tarea_1_Roger_Arias.Models.EmployeeViewModel>
+
+<h2>Consulta de Empleados</h2>
+
+<form method="get">
+    <input type="text" name="name" placeholder="Nombre del empleado" />
+
+    <input type="text" name="jobTitle" placeholder="Puesto" />
+
+    <input type="number" name="departmentId" placeholder="ID Departamento" />
+
+    <input type="number" name="shiftId" placeholder="ID Turno" />
+
+    <label>
+        <input type="checkbox" name="onlyActive" value="true" />
+        Solo empleados activos
+    </label>
+
+    <button type="submit">Buscar</button>
+</form>
+
+<br />
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre Completo</th>
+            <th>Puesto</th>
+            <th>Departamento</th>
+            <th>Turno</th>
+            <th>Activo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.BusinessEntityID</td>
+                <td>@emp.FullName</td>
+                <td>@emp.JobTitle</td>
+                <td>@emp.DepartmentName</td>
+                <td>@emp.ShiftName</td>
+                <td>@(emp.Active ? "Sí" : "No")</td>
+            </tr>
+        }
+    </tbody>
+</table>
